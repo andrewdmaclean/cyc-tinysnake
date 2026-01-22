@@ -2,7 +2,13 @@
   "name": "my-app",
   "private": true,
   "scripts": {
-    "start": "node index.js"
+    "ngrok": "sh -c 'export $(cat .env | xargs) && ngrok http --url=$NGROK_URL 3000'",
+    "1": "node demo/1-hello.js",
+    "2": "node demo/2-llmmove.js",
+    "3": "node demo/3-voicesnake.js",
+    "4": "node demo/4-fullsnake.js",
+    "start": "npm run 4",
+    "dev": "nodemon demo/4-fullsnake.js"
   },
   "dependencies": {
     "@tinyhttp/app": "latest",
@@ -12,5 +18,8 @@
     "tinyws": "^0.1.0",
     "ws": "^8.18.3"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
 }

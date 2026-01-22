@@ -2,13 +2,13 @@ import { App } from "@tinyhttp/app";
 import { tinyws } from "tinyws";
 import * as dotenv from "@tinyhttp/dotenv";
 
-dotenv.config({ path: '../.env' })
+dotenv.config();
 
 const PORT = 3000;
 
 const RULES = `You will be given a strategy prompt for a game of Battlesnake. Output only one word in response to the strategy: up, down, left, or right.`;
 
-var STRATEGY = "always go right";
+var STRATEGY = "go to the opposite of right";
 
 const app = new App();
 
@@ -60,15 +60,12 @@ app.use("/ws", async (req, res) => {
         const voice = message.voicePrompt || "";
 
         STRATEGY = voice;
-        console.log(`STRATEGY updated to: ${STRATEGY}`);
-        ws.send(
-          JSON.stringify({
-            type: "text",
-            token: STRATEGY,
-            last: true,
-          })
-        );
-
+        console.log(`🎙️ STRATEGY updated to: ${STRATEGY}`);
+        ws.send(JSON.stringify({
+          type: "text",
+          token: STRATEGY,
+          last: true,
+        }));
         break;
       case "interrupt":
         console.log("Handling interruption.");
@@ -90,7 +87,7 @@ async function llmMove() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "qwen3:1.7b",
+        model: "qwen2.5:1.5b",
         messages: [
           { role: "system", content: RULES },
           { role: "user", content: STRATEGY },
@@ -101,10 +98,10 @@ async function llmMove() {
     });
 
     const data = await response.json();
-    console.log("LLM response data:", data.message.content);
+    console.log("🎯 Move:", data.message.content);
     return data.message.content;
   } catch (error) {
-    console.error("Unexpected error in llmMove:", error);
+    console.error("❌ Error in llmMove:", error);
     return "right";
   }
 }

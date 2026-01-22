@@ -11,8 +11,11 @@ This project shows how to build a tiny [tinyhttp](https://github.com/tinyhttp/ti
 - **ngrok** (to expose `localhost:3000`)
 - **Twilio** (Programmable Voice + **Conversation Relay**)  
   – a Twilio account and a voice-enabled phone number  
-- **Ollama** (for local LLM): <https://ollama.com/>  
-  – run `ollama serve` and `ollama pull qwen3:1.7b` (or any supported model)
+- **Ollama** (for local LLM): <https://ollama.com/>
+  – run `ollama serve` and pull the required model:
+  ```bash
+  ollama pull qwen2.5:1.5b
+  ```
 
 Create a `.env` (based on `.env.example`):
 
@@ -34,26 +37,25 @@ pnpm install
 
 ## Run the demos
 
-Each file in `demo/` is standalone; pick one:
+Each file in `demo/` is standalone and builds on the previous one:
 
 ```bash
-# 1) tinyhttp hello world (baseline)
-node demo/1-tinyhttp.js
+# Demo 1: Hello Battlesnake (basic server)
+npm run 1
 
-# 2) minimal Battlesnake (always moves "down")
-node demo/2-tinysnake.js
+# Demo 2: LLM Move (creative strategy interpretation with qwen2.5:1.5b)
+npm run 2
 
-# 3) "voice snake" — WS backchannel for strategy updates (Twilio-ready)
-node demo/3-voicesnake.js
+# Demo 3: Voice Control (Twilio voice updates strategy)
+npm run 3
 
-# 4) full example — Battlesnake API + WS + hooks for LLM/Relay
-node demo/4-fullsnake.js
-```
+# Demo 4: Full Snake (voice + colors + streaming commentary)
+npm run 4
+# or
+npm start
 
-Or run the combined starter:
-
-```bash
-pnpm start   # runs node index.js
+# Development mode (auto-reload)
+npm run dev
 ```
 
 Servers listen on **http://localhost:3000**.
@@ -75,12 +77,23 @@ Copy the **https** URL into `.env` as `NGROK_URL`.
 ```
 .
 ├─ demo/
-│  ├─ 1-tinyhttp.js
-│  ├─ 2-tinysnake.js
-│  ├─ 3-voicesnake.js
-│  └─ 4-fullsnake.js
-├─ index.js
+│  ├─ 1-hello.js       - Basic Battlesnake server
+│  ├─ 2-llmmove.js     - LLM-powered movement
+│  ├─ 3-voicesnake.js  - Voice control via Twilio
+│  └─ 4-fullsnake.js   - Full implementation with streaming commentary
 ├─ package.json
-├─ .env.example
+├─ .env
 └─ README.md
 ```
+
+## Features
+
+### Demo 4 (Full Snake) includes:
+- **Voice-controlled strategy**: Say "go towards where the sun sets" and the LLM interprets it
+- **Voice-controlled colors**: Say "Color blue" to change your snake's color
+- **Streaming commentary**: AI-generated sports commentary streamed in real-time after each game
+- **Educational logging**: Clean emoji-based logs showing what's happening
+
+## Model Used
+
+- **qwen2.5:1.5b**: Handles all tasks - movement strategy, color conversion, and sports commentary generation
